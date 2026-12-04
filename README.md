@@ -18,11 +18,10 @@ It focuses on a minimal reading experience, static-first performance, and a main
 - Light and dark themes
 - Reading time and syntax highlighting for code blocks
 - SEO metadata, sitemap, RSS, and dynamic Open Graph images
-- Giscus-powered comments
 
 ## Tech Stack
 
-Astro · TypeScript · Tailwind CSS · Pagefind · Giscus · Vercel
+Astro · TypeScript · Tailwind CSS · Pagefind · Vercel
 
 ## Local Development
 

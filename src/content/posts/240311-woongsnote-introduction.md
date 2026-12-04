@@ -27,7 +27,6 @@ slug: 'woongsnote-introduction'
 - `Tailwind CSS`를 활용한 반응형 UI 구현.
 - `SEO` 적용.
 - `Light` / `Dark` Mode 지원.
-- `Giscus`를 활용한 댓글 기능 지원.
 
 ## 패키지 버전 변경
 
