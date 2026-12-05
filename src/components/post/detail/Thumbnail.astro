@@ -1,4 +1,5 @@
 ---
+import SearchIcon from '@/icons/search.svg';
 import { Image } from 'astro:assets';
 
 type Props = {
@@ -13,9 +14,18 @@ const { image, alt, link, title } = Astro.props;
 const projectLink = link ?? title;
 ---
 
-<div class="mockup-browser border-base-300/50 not-prose my-4 rounded-xl border">
-  <div class="mockup-browser-toolbar">
-    <div class="input min-w-0 flex-1">
+<div class="border-base-300/50 not-prose my-4 overflow-hidden rounded-xl border">
+  <div class="my-3 flex items-center gap-5 px-5">
+    <span
+      aria-hidden="true"
+      class="flex w-12 shrink-0 justify-between text-base-content/30"
+    >
+      <span class="size-2.5 rounded-full bg-current"></span>
+      <span class="size-2.5 rounded-full bg-current"></span>
+      <span class="size-2.5 rounded-full bg-current"></span>
+    </span>
+    <div class="bg-base-200 border-base-300 flex min-w-0 flex-1 items-center gap-2 rounded-lg border px-3 py-1 text-xs">
+      <SearchIcon aria-hidden="true" class="size-4 shrink-0 opacity-50" />
       <span class="min-w-0 flex-1 truncate">{projectLink}</span>
     </div>
   </div>

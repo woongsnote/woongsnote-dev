@@ -1,39 +1,12 @@
-/* ── 1. Imports ── */
+/* ── Imports ── */
 @import 'tailwindcss';
 @import './typography.css';
 
-/* ── 2. Plugins ── */
+/* ── Plugins ── */
 @plugin '@tailwindcss/typography';
 
-@plugin 'daisyui' {
-  themes: false;
-}
-
-/* ── 3. Shared daisyUI Tokens ── */
-
-:root {
-  --radius-selector: 0.5rem;
-  --radius-field: 0.5rem;
-  --radius-box: 1rem;
-
-  --size-selector: 0.25rem;
-  --size-field: 0.25rem;
-
-  --border: 1px;
-  --depth: 0;
-  --noise: 0;
-}
-
-/* ── 4. Themes ── */
-
-/* Light Theme */
-@plugin 'daisyui/theme' {
-  name: 'woong-light';
-  default: true;
-  prefersdark: false;
-  color-scheme: light;
-
-  /* Background & Text */
+/* Semantic colors generate Tailwind utilities and follow the system theme. */
+@theme static {
   --color-base-100: oklch(98.5% 0.004 250);
   --color-base-200: oklch(96% 0.006 250);
   --color-base-300: oklch(90% 0.01 250);
@@ -51,37 +24,41 @@
   --color-neutral-content: oklch(48.661% 0.01486 255.57);
 }
 
-/* Dark Theme */
-@plugin 'daisyui/theme' {
-  name: 'woong-dark';
-  default: false;
-  prefersdark: true;
-  color-scheme: dark;
-
-  /* Background & Text */
-  --color-base-100: oklch(27.2751% 0.00968 268.32);
-  --color-base-200: oklch(31.753% 0.01102 271.05);
-  --color-base-300: oklch(38.361% 0.01214 273.09);
-  --color-base-content: oklch(95.447% 0.00456 258.32);
-
-  /* Brand Blue */
-  --color-primary: oklch(71% 0.1469 256.2);
-  --color-primary-content: oklch(23.094% 0.00595 271.15);
-
-  /* Highlight */
-  --color-accent: oklch(81.668% 0.0931 255.66);
-  --color-accent-content: oklch(23.094% 0.00595 271.15);
-
-  /* Muted Text */
-  --color-neutral-content: oklch(70% 0.012 250);
+:root {
+  color-scheme: light;
 }
 
-/* ── 5. Base ── */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --color-base-100: oklch(27.2751% 0.00968 268.32);
+    --color-base-200: oklch(31.753% 0.01102 271.05);
+    --color-base-300: oklch(38.361% 0.01214 273.09);
+    --color-base-content: oklch(95.447% 0.00456 258.32);
+
+    /* Brand Blue */
+    --color-primary: oklch(71% 0.1469 256.2);
+    --color-primary-content: oklch(23.094% 0.00595 271.15);
+
+    /* Highlight */
+    --color-accent: oklch(81.668% 0.0931 255.66);
+    --color-accent-content: oklch(23.094% 0.00595 271.15);
+
+    /* Muted Text */
+    --color-neutral-content: oklch(70% 0.012 250);
+  }
+}
+
+/* ── Base ── */
 
 @layer base {
   html {
     scroll-behavior: smooth;
     background-color: var(--color-base-100);
+  }
+
+  html:has([data-search-modal][open]) {
+    overflow: hidden;
   }
 
   body {
@@ -93,7 +70,7 @@
   }
 }
 
-/* ── 6. Utilities ── */
+/* ── Utilities ── */
 
 @utility link-muted {
   @apply text-neutral-content hover:text-base-content transition-colors;
@@ -109,14 +86,6 @@
 
 @utility focus-ring {
   @apply focus-visible:ring-primary focus-visible:ring-offset-base-100 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none;
-}
-
-/* ── 7. Custom Styles ── */
-
-[data-search-modal] mark {
-  background: none;
-  color: var(--color-primary);
-  font-weight: 600;
 }
 
 /* ── Native page transitions ── */

@@ -180,10 +180,11 @@ try {
   /* ── Responsive / Shiki / Search ── */
 
   for (const width of [1440, 390]) {
-    for (const theme of ['woong-light', 'woong-dark']) {
+    for (const theme of ['light', 'dark']) {
       const ctx = await context({
         viewport: { width, height: 900 },
         hasTouch: width === 390,
+        colorScheme: theme,
       });
 
       const page = await ctx.newPage();
@@ -201,8 +202,10 @@ try {
 
       await page.waitForSelector('pre.astro-code');
 
-      await page.evaluate(
-        (theme) => (document.documentElement.dataset.theme = theme),
+      assert.equal(
+        await page
+          .locator('html')
+          .evaluate((el) => getComputedStyle(el).colorScheme),
         theme
       );
 
@@ -233,6 +236,7 @@ try {
         const token = element.querySelector('code span[style]');
 
         return {
+          body: getComputedStyle(element.closest('.prose')).color,
           bg: getComputedStyle(element).backgroundColor,
           fg: token ? getComputedStyle(token).color : null,
         };
@@ -370,6 +374,13 @@ try {
         await page.keyboard.press('Escape');
       }
 
+      await opener.click();
+      await page.mouse.click(4, 4);
+      await page.waitForFunction(
+        () => !document.querySelector('[data-search-modal]').open
+      );
+      assert.ok(await opener.evaluate((el) => el === document.activeElement));
+
       /* ── Meta+K / search navigation ── */
 
       await page.keyboard.press('Meta+k');
@@ -412,16 +423,18 @@ try {
 
   /* ── Light / dark theme comparison ── */
 
-  const lightColors = themeColors.get('390-woong-light');
-  const darkColors = themeColors.get('390-woong-dark');
+  const lightColors = themeColors.get('390-light');
+  const darkColors = themeColors.get('390-dark');
 
   assert.notDeepEqual(lightColors, darkColors);
   assert.notEqual(lightColors.bg, darkColors.bg);
+  assert.notEqual(lightColors.body, darkColors.body);
+  assert.notEqual(lightColors.fg, darkColors.fg);
 
   /* ── Highlighted lines ── */
 
-  for (const theme of ['woong-light', 'woong-dark']) {
-    const highlightCtx = await context();
+  for (const theme of ['light', 'dark']) {
+    const highlightCtx = await context({ colorScheme: theme });
     const highlightPage = await highlightCtx.newPage();
     const response = await highlightPage.goto(`${origin}/astro-mdx-blog-setup`);
 
@@ -429,11 +442,6 @@ try {
       response?.status(),
       200,
       `Highlight page returned HTTP ${response?.status()}`
-    );
-
-    await highlightPage.evaluate(
-      (theme) => (document.documentElement.dataset.theme = theme),
-      theme
     );
 
     const highlightedLines = highlightPage.locator(
@@ -453,6 +461,19 @@ try {
     );
 
     console.log(`PASS ${theme}: highlighted lines and background.`);
+
+    const nextTheme = theme === 'dark' ? 'light' : 'dark';
+    await highlightPage.emulateMedia({ colorScheme: nextTheme });
+    await highlightPage.waitForFunction(
+      (next) => getComputedStyle(document.documentElement).colorScheme === next,
+      nextTheme
+    );
+    assert.notEqual(
+      await highlightedLines
+        .first()
+        .evaluate((line) => getComputedStyle(line).backgroundColor),
+      background
+    );
 
     await highlightCtx.close();
   }
