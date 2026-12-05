@@ -14,17 +14,9 @@ const homePosts = await getPosts(LIMITS.homePostCount);
     </h1>
 
     <ul class="mt-6">
-      {homePosts.map((post, index) => {
-        const year = post.data.publishedDate.getFullYear();
-        const previousYear =
-          homePosts[index - 1]?.data.publishedDate.getFullYear();
-        return (
-          <PostCompactItem
-            post={post}
-            yearLabel={year !== previousYear ? year : undefined}
-          />
-        );
-      })}
+      {homePosts.map((post) => (
+        <PostCompactItem post={post} />
+      ))}
     </ul>
 
     <nav class="mt-6 text-right" aria-label="게시물 탐색">
