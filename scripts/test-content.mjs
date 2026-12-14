@@ -65,29 +65,37 @@ try {
   const home = elements(
     await readFile(join(sandbox, 'dist/index.html'), 'utf8')
   );
-  const dates = home.filter((node) => node.tagName === 'time');
-  assert.equal(dates.length, 10);
-  assert.equal(attr(dates[0].parentNode, 'href'), '/validation-home-year');
-  let previousYear;
-  for (const time of dates) {
-    const date = new Date(attr(time, 'datetime'));
-    const year = date.getFullYear();
-    const row = time.parentNode;
-    const label = row.childNodes.find((node) => node.tagName === 'span');
-    assert.equal(
-      label && text(label).trim(),
-      year === previousYear ? undefined : String(year)
-    );
-    const month = String(date.getMonth() + 1).padStart(2, '0');
-    const day = String(date.getDate()).padStart(2, '0');
-    const title = row.childNodes.find((node) => node.tagName === 'h2');
-    assert.ok(title && text(title).trim());
-    assert.equal(text(time).replace(/\s/g, ''), `${year}년${month}.${day}`);
+  const homeTitles = home.filter((node) => node.tagName === 'h2');
+  assert.equal(homeTitles.length, 10);
+  assert.equal(home.filter((node) => node.tagName === 'time').length, 0);
+  const homePaths = homeTitles.map((title) => {
+    const row = title.parentNode;
+    assert.equal(row.tagName, 'a');
+    assert.ok(text(title).trim());
     assert.deepEqual(
       row.childNodes.filter((node) => node.tagName),
-      label ? [label, time, title] : [time, title]
+      [title]
     );
-    previousYear = year;
+    return attr(row, 'href');
+  });
+  assert.equal(homePaths[0], '/validation-home-year');
+
+  const archive = elements(
+    await readFile(join(sandbox, 'dist/archive/index.html'), 'utf8')
+  );
+  const archiveDates = archive.filter((node) => node.tagName === 'time');
+  assert.deepEqual(
+    homePaths,
+    archiveDates.slice(0, 10).map((time) => attr(time.parentNode, 'href'))
+  );
+  for (const time of archiveDates) {
+    const date = new Date(attr(time, 'datetime'));
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    assert.equal(
+      text(time).replace(/\s/g, ''),
+      `${date.getFullYear()}년${month}.${day}`
+    );
   }
   assert.ok(
     home.some(
@@ -146,7 +154,7 @@ try {
     ) > rss.lastIndexOf('<link>https://www.woongsnote.dev/book-book</link>')
   );
   console.log(
-    'Content validation passed: home post list/year boundaries, real schema, optional updated date rendering/SEO, publication dates/order, RSS lastBuildDate.'
+    'Content validation passed: title-only home list, archive dates and cross-year publication order, real schema, optional updated date rendering/SEO, publication dates/order, RSS lastBuildDate.'
   );
 } finally {
   await rm(sandbox, { recursive: true, force: true });

@@ -6,7 +6,6 @@ import {
   siteConfig,
 } from '@/config';
 import { OG } from '@/lib/og';
-import { THEME } from '@/lib/theme';
 import type { PageMeta } from '@/types';
 
 interface Props extends PageMeta {
@@ -79,7 +78,17 @@ const jsonLd = articleDate
 
 <meta name="description" content={description} />
 
-<meta name="theme-color" content={THEME.colors.dark} />
+<meta name="color-scheme" content="light dark" />
+<meta
+  name="theme-color"
+  media="(prefers-color-scheme: light)"
+  content="#F8FAFD"
+/>
+<meta
+  name="theme-color"
+  media="(prefers-color-scheme: dark)"
+  content="#25272C"
+/>
 
 <!-- Open Graph -->
 

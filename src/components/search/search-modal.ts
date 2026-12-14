@@ -30,7 +30,7 @@ function renderResults(
     const a = document.createElement('a');
     a.href = item.url;
     a.className =
-      'search-result block rounded-xl px-3 py-2.5 transition-colors duration-150 ease-out hover:bg-base-200/70 focus-visible:bg-base-200/70 focus-visible:outline-none motion-reduce:transition-none';
+      'search-result block rounded-xl px-3 py-2.5 transition-colors duration-150 ease-out hover:bg-base-200/70 focus-ring focus-visible:bg-base-200/70 focus-visible:ring-inset motion-reduce:transition-none';
     a.setAttribute('data-search-result', '');
 
     const title = document.createElement('span');
@@ -38,7 +38,7 @@ function renderResults(
     title.textContent = item.meta?.title ?? item.url;
 
     const excerpt = document.createElement('span');
-    excerpt.className = 'mt-1 block line-clamp-2 text-sm opacity-60';
+    excerpt.className = 'mt-1 block line-clamp-2 text-sm text-neutral-content';
     excerpt.textContent = toPlainText(item.excerpt);
 
     a.append(title, excerpt);
@@ -194,7 +194,10 @@ function mountSearchModal(): void {
         dialog.querySelectorAll<HTMLElement>(
           'a[href], button:not([disabled]), input:not([disabled]), [tabindex="0"]'
         )
-      ).filter((element) => element.getClientRects().length > 0);
+      ).filter(
+        (element) =>
+          element.tabIndex >= 0 && element.getClientRects().length > 0
+      );
       const first = focusable[0];
       const last = focusable.at(-1);
       if (

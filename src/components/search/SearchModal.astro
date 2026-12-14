@@ -1,22 +1,10 @@
----
-/**
- * 검색 모달 – native <dialog> + daisyUI modal
- *
- * - ESC 닫기: <dialog> 네이티브
- * - 배경 클릭 닫기: <form method="dialog"> 네이티브
- * - ⌘K / Ctrl+K: search-modal.ts 에서 처리
- * - 모바일 닫기 버튼: form method="dialog"
- * - ↑↓ Enter 키보드 탐색: search-modal.ts 에서 처리
- */
----
-
 <dialog
   aria-label="블로그 검색"
   data-pagefind-ignore
   data-search-modal
-  class="modal px-3"
+  class="fixed inset-0 m-0 h-full max-h-none w-full max-w-none place-items-center overflow-clip overscroll-contain bg-transparent px-3 text-inherit open:grid backdrop:bg-black/40"
 >
-  <div class="modal-box border-base-content/10 bg-base-100/95 max-w-2xl overflow-hidden rounded-2xl border p-0 shadow-2xl backdrop-blur-xl">
+  <div class="relative z-10 w-11/12 max-h-dvh border-base-content/10 bg-base-100/95 max-w-2xl overflow-y-auto rounded-2xl border p-0 shadow-2xl backdrop-blur-xl">
     <!-- 검색 입력 -->
     <div class="border-base-content/10 flex items-center gap-2 border-b px-4 py-3">
       <input
@@ -28,12 +16,12 @@
         enterkeyhint="search"
         autocomplete="off"
         spellcheck="false"
-        class="input input-ghost h-11 w-full px-0 focus:outline-none"
+        class="focus-ring h-11 min-w-0 flex-1 rounded-sm bg-transparent px-1 text-base placeholder:text-neutral-content sm:text-sm"
         autofocus
         data-search-input
       />
 
-      <kbd class="border-base-content/20 text-base-content/50 hidden rounded-md border px-1.5 py-0.5 font-mono text-[10px] sm:inline">
+      <kbd class="border-base-content/20 text-neutral-content hidden rounded-md border px-1.5 py-0.5 font-mono text-[10px] sm:inline">
         ESC
       </kbd>
 
@@ -41,7 +29,7 @@
         type="submit"
         form="search-close"
         aria-label="닫기"
-        class="focus-ring text-base-content/40 hover:text-base-content flex size-9 shrink-0 items-center justify-center rounded-full transition-colors duration-150 ease-out sm:hidden"
+        class="focus-ring text-neutral-content hover:text-base-content flex size-11 shrink-0 items-center justify-center rounded-full transition-colors duration-150 ease-out sm:hidden"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -64,7 +52,7 @@
         role="status"
         aria-live="polite"
         aria-atomic="true"
-        class="text-base-content/60 px-3 py-2 text-sm"
+        class="text-neutral-content px-3 py-2 text-sm"
         data-search-status
       >
         검색어를 입력해 주세요.
@@ -87,7 +75,7 @@
       </div>
 
       <p
-        class="text-base-content/60 py-8 text-center text-sm"
+        class="text-neutral-content py-8 text-center text-sm"
         data-empty
         hidden
       >
@@ -98,15 +86,20 @@
     </div>
 
     <!-- 하단 힌트 -->
-    <div class="border-base-content/10 bg-base-200/40 text-base-content/50 flex items-center justify-between border-t px-4 py-2.5 text-xs">
+    <div class="border-base-content/10 bg-base-200/40 text-neutral-content flex items-center justify-between border-t px-4 py-2.5 text-xs">
       <span>↑↓ 탐색 · Enter 이동</span>
       <span class="hidden sm:inline">⌘K / Ctrl+K 열기</span>
     </div>
   </div>
 
   <!-- 배경 클릭 닫기 -->
-  <form id="search-close" method="dialog" class="modal-backdrop">
-    <button aria-label="검색 닫기">close</button>
+  <form id="search-close" method="dialog" class="absolute inset-0">
+    <button
+      type="submit"
+      aria-label="검색 닫기"
+      tabindex="-1"
+      class="block size-full cursor-pointer"
+    ></button>
   </form>
 </dialog>
 

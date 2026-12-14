@@ -46,11 +46,7 @@ const hasPosts = postsByYear.length > 0;
 
             <ul class="mt-1">
               {posts.map((post) => (
-                <PostCompactItem
-                  post={post}
-                  layout="archive"
-                  headingLevel="h3"
-                />
+                <PostCompactItem post={post} showDate headingLevel="h3" />
               ))}
             </ul>
           </details>
