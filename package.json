@@ -1,7 +1,7 @@
 {
   "name": "woongsnote-dev",
   "type": "module",
-  "version": "8.5.0",
+  "version": "8.5.1",
   "private": true,
   "scripts": {
     "dev": "astro dev",
@@ -20,20 +20,20 @@
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.5.1",
+    "astro": "^7.5.3",
     "reading-time": "^1.5.0",
-    "satori": "^0.65.0",
+    "satori": "^0.67.1",
     "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@shikijs/transformers": "^4.6.1",
+    "@shikijs/transformers": "^4.8.2",
     "@tailwindcss/typography": "^0.5.20",
     "pagefind": "^1.6.0",
     "parse5": "^8.1.1",
-    "playwright-core": "^1.66.0",
-    "prettier": "^3.10.2",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
     "prettier-plugin-astro-organize-imports": "^0.4.14",
     "prettier-plugin-tailwindcss": "^0.8.1",
