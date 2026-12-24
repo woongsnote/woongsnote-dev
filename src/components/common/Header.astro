@@ -1,11 +1,9 @@
 ---
 import ArchiveIcon from '@/icons/archive.svg';
-import UserRoundIcon from '@/icons/user-round.svg';
 import SearchButton from '../search/SearchButton.astro';
 import HeaderTooltip from './HeaderTooltip.astro';
 
 const navLinks = [
-  { href: '/about', label: 'about', hint: 'About · 소개', Icon: UserRoundIcon },
   {
     href: '/archive',
     label: 'archive',
@@ -17,7 +15,7 @@ const navLinks = [
 const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 
-<header class="bg-base-200/90 border-base-content/5 sticky top-0 z-50 h-16 border-b backdrop-blur-md px-4">
+<header class="bg-base-200 sticky top-0 z-50 h-16 px-4">
   <div class="mx-auto flex h-full w-full max-w-4xl items-center">
     <a
       href="/"

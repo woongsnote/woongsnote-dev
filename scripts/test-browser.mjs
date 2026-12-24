@@ -78,6 +78,14 @@ async function checkArchive(page) {
     assert.equal((await group.getAttribute('open')) !== null, index === 0);
   }
 
+  assert.ok(
+    await links.evaluateAll((rows) =>
+      rows.every(
+        (row) => getComputedStyle(row.parentElement).borderBottomWidth === '0px'
+      )
+    ),
+    'Archive rows should not have redundant separators'
+  );
   const first = links.first();
   const date = first.locator('time');
   const title = first.locator('h3');
@@ -134,6 +142,68 @@ try {
 
     return ctx;
   };
+
+  /* ── Shared header and footer ── */
+
+  for (const theme of ['light', 'dark']) {
+    const ctx = await context({ colorScheme: theme });
+    const page = await ctx.newPage();
+    await page.goto(origin);
+    const header = page.locator('body > header');
+    const footer = page.locator('body > footer');
+    const about = footer.getByRole('link', { name: 'About · 소개' });
+
+    assert.equal(await header.locator('a[href="/about"]').count(), 0);
+    assert.equal(await header.locator('a[href="/archive"]').count(), 1);
+    assert.equal(await header.locator('[data-search-open]').count(), 1);
+    assert.equal(await about.getAttribute('href'), '/about');
+    assert.equal(await about.getAttribute('target'), null);
+    assert.equal(await about.getAttribute('aria-current'), null);
+
+    for (const width of [320, 390, 768, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      const chrome = await page.evaluate(() => {
+        const header = getComputedStyle(
+          document.querySelector('body > header')
+        );
+        const footer = getComputedStyle(
+          document.querySelector('body > footer')
+        );
+        return {
+          headerBackground: header.backgroundColor,
+          footerBackground: footer.backgroundColor,
+          bodyBackground: getComputedStyle(document.body).backgroundColor,
+          headerBorder: header.borderBottomWidth,
+          footerBorder: footer.borderTopWidth,
+          overflow: document.documentElement.scrollWidth > innerWidth,
+        };
+      });
+      assert.equal(chrome.headerBackground, chrome.footerBackground);
+      assert.notEqual(chrome.headerBackground, chrome.bodyBackground);
+      assert.equal(chrome.headerBorder, '0px');
+      assert.equal(chrome.footerBorder, '0px');
+      assert.equal(chrome.overflow, false);
+      assert.ok(await about.isVisible());
+    }
+
+    await page.setViewportSize({ width: 320, height: 900 });
+    await about.focus();
+    assert.ok(await about.evaluate((link) => link.matches(':focus-visible')));
+    await page.keyboard.press('Enter');
+    await page.waitForURL(
+      (url) => url.pathname.replace(/\/$/, '') === '/about'
+    );
+    assert.equal(await about.getAttribute('aria-current'), 'page');
+    assert.ok(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth
+      )
+    );
+    console.log(
+      `PASS ${theme}: shared surface, mobile/desktop overflow, About navigation and focus.`
+    );
+    await ctx.close();
+  }
 
   const homeCtx = await context();
   const home = await homeCtx.newPage();
