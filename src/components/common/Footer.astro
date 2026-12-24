@@ -2,9 +2,10 @@
 import { SOCIALS } from '@/config';
 
 const year = new Date().getFullYear();
+const isAbout = Astro.url.pathname.replace(/\/$/, '') === '/about';
 ---
 
-<footer class="border-base-content/5 mt-auto border-t px-4 py-4">
+<footer class="bg-base-200 mt-auto px-4 py-4">
   <div class="mx-auto flex w-full max-w-4xl flex-col-reverse items-center justify-between gap-3 text-xs tracking-wide md:flex-row md:items-baseline">
     <div class="flex flex-col items-center gap-1 md:flex-row md:items-baseline md:gap-2">
       <p class="text-meta">&copy; {year} woongsnote</p>
@@ -14,14 +15,28 @@ const year = new Date().getFullYear();
       <p class="text-base-content/70">Build. Learn. Record.</p>
     </div>
 
-    <nav aria-label="소셜 링크" class="flex gap-4">
+    <nav
+      aria-label="푸터 메뉴"
+      class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1"
+    >
+      <a
+        href="/about"
+        aria-label="About · 소개"
+        aria-current={isAbout ? 'page' : undefined}
+        class:list={[
+          'focus-ring inline-flex min-h-6 items-center rounded-sm no-underline',
+          isAbout ? 'text-primary' : 'link-muted',
+        ]}
+      >
+        About
+      </a>
       {SOCIALS.map(({ title, url }) => {
         return (
           <a
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            class="link-muted focus-ring rounded-sm no-underline"
+            class="link-muted focus-ring inline-flex min-h-6 items-center rounded-sm no-underline"
             aria-label={`${title} 페이지로 이동`}
           >
             <span>{title}</span>
